@@ -12,12 +12,12 @@ const _ibmPlexSans = IBM_Plex_Sans({ weight: ["300", "400", "500", "600"], subse
 
 export const metadata: Metadata = {
   title: 'Aql — Your business knowledge, made useful',
-  description: 'Turn your business knowledge into an AI assistant that helps customers and teams get answers 24/7.',
+  description: 'Answer customer questions from your business knowledge and capture leads in conversation with Aql, your RAG-powered AI assistant.',
   keywords: ['AI agents', 'autonomous agents', 'LLM orchestration', 'AI automation', 'multi-agent platform'],
   authors: [{ name: 'Aql' }],
   openGraph: {
     title: 'Aql — Your business knowledge, made useful',
-    description: 'Turn your business knowledge into an AI assistant that helps customers and teams get answers 24/7.',
+    description: 'Answer customer questions from your business knowledge and capture leads in conversation with Aql, your RAG-powered AI assistant.',
     type: 'website',
     url: 'https://agentic.ai',
     siteName: 'Aql',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Aql — Your business knowledge, made useful',
-    description: 'Turn your business knowledge into an AI assistant that helps customers and teams get answers 24/7.',
+    description: 'Answer customer questions from your business knowledge and capture leads in conversation with Aql, your RAG-powered AI assistant.',
   },
   icons: {
     icon: [

@@ -4,33 +4,69 @@ import { useEffect, useRef, useState } from "react"
 
 const AGENTS = [
   {
-    label: "SAGE",
-    title: "24/7 AI Assistant",
-    desc: "Answers customer questions using your knowledge base, product docs, and FAQs. Delivers accurate, cited, on-brand responses instantly.",
-    stats: [{ v: "70%", l: "support workload reduction" }, { v: "98.9%", l: "response accuracy" }],
-    img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/researcher-CvhqOuV6irGwBOnJoTGFlXdbyYBRjb.png",
+    "label": "ANSWERS",
+    "title": "Knowledge-based answers",
+    "desc": "Answer customer questions using relevant information retrieved from your business knowledge.",
+    "stats": [
+      {
+        "v": "RAG",
+        "l": "retrieval + generation"
+      },
+      {
+        "v": "24/7",
+        "l": "customer assistance"
+      }
+    ],
+    "img": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/researcher-CvhqOuV6irGwBOnJoTGFlXdbyYBRjb.png"
   },
   {
-    label: "ATLAS",
-    title: "Knowledge Engine",
-    desc: "Ingests unstructured data from PDFs, Notion, Drive, and emails. Organizes content into a secure, searchable vector database.",
-    stats: [{ v: "10k+", l: "documents indexed" }, { v: "3.2s", l: "avg response" }],
-    img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/coder-9bItvCegU6TXUqbX3tUXGBAtvkBkXp.png",
+    "label": "KNOWLEDGE",
+    "title": "Your content, made useful",
+    "desc": "Make your business knowledge the context for helpful answers about your products, services, and policies.",
+    "stats": [
+      {
+        "v": "Your content",
+        "l": "answer context"
+      },
+      {
+        "v": "Natural language",
+        "l": "customer questions"
+      }
+    ],
+    "img": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/coder-9bItvCegU6TXUqbX3tUXGBAtvkBkXp.png"
   },
   {
-    label: "BOLT",
-    title: "Turbo",
-    desc: "Intelligently caches repetitive queries to serve responses instantly — lowering costs and latency without sacrificing quality.",
-    stats: [{ v: "70%", l: "cost savings" }, { v: "<120ms", l: "average response" }],
-    img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/analyst-Ysxnqg7Fpy2cfA56PiIttv1KximMhT.png",
+    "label": "LEADS",
+    "title": "Capture customer interest",
+    "desc": "Collect contact details during conversations so your team can follow up with interested visitors.",
+    "stats": [
+      {
+        "v": "In chat",
+        "l": "lead capture"
+      },
+      {
+        "v": "Your team",
+        "l": "the next conversation"
+      }
+    ],
+    "img": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/analyst-Ysxnqg7Fpy2cfA56PiIttv1KximMhT.png"
   },
   {
-    label: "GATEWAY",
-    title: "Integration Hub",
-    desc: "Connects to Slack, Confluence, SharePoint, Drive, any business tools. Syncs changes automatically to keep your assistant current.",
-    stats: [{ v: "20+", l: "native integrations" }, { v: "100%", l: "data isolation & security" }],
-    img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/executor-o1q6509qMLXMtpBIGo49vcgOu34sI1.png",
-  },
+    "label": "COMING SOON",
+    "title": "Order handling",
+    "desc": "We’re planning order handling as a future capability. Today, Aql focuses on knowledge-based answers and lead capture.",
+    "stats": [
+      {
+        "v": "Planned",
+        "l": "order handling"
+      },
+      {
+        "v": "Coming soon",
+        "l": "not yet available"
+      }
+    ],
+    "img": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/executor-o1q6509qMLXMtpBIGo49vcgOu34sI1.png"
+  }
 ]
 
 const STICKY_TOP   = 80   // matches top: 80px on first card

@@ -7,7 +7,7 @@ const NAV_LINKS = [
   { label: "Features",     href: "#agents" },
   { label: "How It Works", href: "#workflow" },
   { label: "Use Cases",    href: "#integrations" },
-  { label: "Pricing",      href: "#pricing" },
+  { label: "Get in Touch",      href: "#pricing" },
 ]
 
 const NAV_STYLE = {

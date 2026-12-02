@@ -4,115 +4,109 @@ import { useState, useEffect } from "react"
 
 const STEPS = [
   {
-    num: "01",
-    title: "CONNECT KNOWLEDGE",
-    desc: "Upload documents, FAQs, website content, and other business information.",
-    file: "terminal",
-    lang: "bash",
-    code: [
-      { type: "comment", text: "# Connect your knowledge" },
-      { type: "command", text: 'knowledge.connect("your-business")' },
-      { type: "gap" },
-      { type: "comment", text: "# Initialize your project" },
-      { type: "command", text: "npx aql init" },
-      { type: "gap" },
-      { type: "output", text: "✓ Project initialized" },
-      { type: "output", text: "✓ Config file created" },
-      { type: "output", text: "✓ Ready to build" },
-    ],
+    "num": "01",
+    "title": "ADD KNOWLEDGE",
+    "desc": "Provide the business content your assistant should use.",
+    "file": "Illustrative example",
+    "lang": "text",
+    "code": [
+      {
+        "type": "plain",
+        "text": "Example business knowledge"
+      },
+      {
+        "type": "plain",
+        "text": "Services: website design and maintenance"
+      },
+      {
+        "type": "plain",
+        "text": "Hours: Sunday–Thursday, 9am–6pm"
+      },
+      {
+        "type": "plain",
+        "text": "Contact: leave your details for a follow-up"
+      }
+    ]
   },
   {
-    num: "02",
-    title: "PREPARE KNOWLEDGE",
-    desc: "Aql processes and organizes your content so the right information can be retrieved when needed.",
-    file: "agents/researcher.ts",
-    lang: "typescript",
-    code: [
-      { type: "comment", text: "// agents/researcher.ts" },
-      { type: "keyword", text: "import", after: " { Agent, Tool } ", keyword2: "from", string: " '@agentic/sdk'" },
-      { type: "gap" },
-      { type: "keyword", text: "const", after: " webSearch ", keyword2: "=", keyword3: " new ", fn: "Tool", args: "('web-search', async (q) => { ... })" },
-      { type: "gap" },
-      { type: "keyword", text: "export const", after: " researcher ", keyword2: "=", keyword3: " new ", fn: "Agent", args: "({" },
-      { type: "prop", key: "  name", val: "'researcher'" },
-      { type: "prop", key: "  model", val: "'claude-opus'" },
-      { type: "prop", key: "  tools", val: "[webSearch]" },
-      { type: "prop", key: "  memory", val: "true" },
-      { type: "plain", text: "});" },
-    ],
+    "num": "02",
+    "title": "RETRIEVE CONTEXT",
+    "desc": "Aql finds information relevant to each question.",
+    "file": "Illustrative example",
+    "lang": "text",
+    "code": [
+      {
+        "type": "plain",
+        "text": "Illustrative retrieval flow"
+      },
+      {
+        "type": "plain",
+        "text": "Visitor asks: When is your team available?"
+      },
+      {
+        "type": "plain",
+        "text": "Retrieve: business hours"
+      },
+      {
+        "type": "plain",
+        "text": "Use the relevant passage as answer context"
+      }
+    ]
   },
   {
-    num: "03",
-    title: "Train",
-    desc: "Your knowledge is transformed into searchable AI context.",
-    file: "agents/memory.ts",
-    lang: "typescript",
-    code: [
-      { type: "comment", text: "// Add long-term memory to any agent" },
-      { type: "keyword", text: "import", after: " { VectorMemory } ", keyword2: "from", string: " '@agentic/memory'" },
-      { type: "gap" },
-      { type: "keyword", text: "const", after: " memory ", keyword2: "=", keyword3: " new ", fn: "VectorMemory", args: "({" },
-      { type: "prop", key: "  provider", val: "'pgvector'" },
-      { type: "prop", key: "  namespace", val: "'researcher'" },
-      { type: "plain", text: "})" },
-      { type: "gap" },
-      { type: "comment", text: "// Attach to agent" },
-      { type: "plain", text: "researcher.use(memory)" },
-    ],
+    "num": "03",
+    "title": "ANSWER QUESTIONS",
+    "desc": "Generate a response using the retrieved context.",
+    "file": "Illustrative example",
+    "lang": "text",
+    "code": [
+      {
+        "type": "plain",
+        "text": "Example conversation"
+      },
+      {
+        "type": "plain",
+        "text": "Visitor: When is your team available?"
+      },
+      {
+        "type": "plain",
+        "text": "Aql: Our team is available Sunday–Thursday,"
+      },
+      {
+        "type": "plain",
+        "text": "9am–6pm, according to our business information."
+      }
+    ]
   },
   {
-    num: "04",
-    title: "DEPLOY",
-    desc: "Use analytics and feedback to continuously improve agents. ",
-    file: "terminal",
-    lang: "bash",
-    code: [
-      { type: "comment", text: "# Deploy to Agentic Cloud" },
-      { type: "command", text: "aql deploy --prod" },
-      { type: "gap" },
-      { type: "output", text: "  Building agent..." },
-      { type: "output", text: "  Running tests..." },
-      { type: "output", text: "  Deploying to edge..." },
-      { type: "gap" },
-      { type: "success", text: "✓ researcher deployed" },
-      { type: "url", text: "  → https://agents.agentic.dev/researcher" },
-    ],
-  },
+    "num": "04",
+    "title": "CAPTURE LEADS",
+    "desc": "Collect contact details from interested visitors.",
+    "file": "Illustrative example",
+    "lang": "text",
+    "code": [
+      {
+        "type": "plain",
+        "text": "Example lead capture conversation"
+      },
+      {
+        "type": "plain",
+        "text": "Visitor: I’d like to discuss a project."
+      },
+      {
+        "type": "plain",
+        "text": "Aql: Please share your contact details"
+      },
+      {
+        "type": "plain",
+        "text": "so our team can follow up with you."
+      }
+    ]
+  }
 ]
 
 function CodeLine({ line }: { line: (typeof STEPS)[0]["code"][0] }) {
-  if (line.type === "gap") return <div className="h-3" />
-  if (line.type === "comment") return <div className="text-[#9ca3af]">{line.text}</div>
-  if (line.type === "output") return <div className="text-[#6b7280]">{line.text}</div>
-  if (line.type === "success") return <div className="text-[#16a34a]">{line.text}</div>
-  if (line.type === "url") return <div className="text-[#2563eb] underline">{line.text}</div>
-  if (line.type === "command") return (
-    <div>
-      <span className="text-[#16a34a]">$ </span>
-      <span className="text-[#111]">{line.text}</span>
-    </div>
-  )
-  if (line.type === "plain") return <div className="text-[#111]">{line.text}</div>
-  if (line.type === "prop") return (
-    <div>
-      <span className="text-[#2563eb]">{line.key}</span>
-      <span className="text-[#111]">: </span>
-      <span className="text-[#16a34a]">{line.val}</span>
-      <span className="text-[#111]">,</span>
-    </div>
-  )
-  if (line.type === "keyword") return (
-    <div>
-      <span className="text-[#7c3aed]">{line.text}</span>
-      <span className="text-[#111]">{line.after}</span>
-      <span className="text-[#7c3aed]">{line.keyword2}</span>
-      {line.keyword3 && <span className="text-[#7c3aed]">{line.keyword3}</span>}
-      {line.fn && <span className="text-[#b45309]">{line.fn}</span>}
-      {line.args && <span className="text-[#111]">{line.args}</span>}
-      {line.string && <span className="text-[#16a34a]">{line.string}</span>}
-    </div>
-  )
-  return null
+  return <div className="text-[#444]">{line.text}</div>
 }
 
 export function DevExSection() {

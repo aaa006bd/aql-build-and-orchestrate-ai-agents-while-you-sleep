@@ -2,13 +2,13 @@
 
 import React, { useRef, useEffect, useState, useCallback } from "react"
 import { IntroAnimation, INTRO_DURATION_MS, HERO_REVEAL_MS } from "@/components/intro-animation"
-import { AgentInterface } from "@/components/agent-interface"
 import { PixelIcon } from "@/components/pixel-icon"
-import { LiveAgentFeed, LiveAgentCounter } from "@/components/live-agent-feed"
+import { LiveAgentFeed } from "@/components/live-agent-feed"
 import { RevealText } from "@/components/reveal-text"
 import { StackingAgentCards } from "@/components/stacking-agent-cards"
 import { MobileNav } from "@/components/mobile-nav"
 import { DevExSection } from "@/components/devex-section"
+import { BentoCard, BentoGrid } from "@/components/bento-card"
 
 // ─── Intersection Observer hook ──────────────────────────────────────────────
 function useInView(threshold = 0.15) {
@@ -45,27 +45,6 @@ function Counter({ end, suffix = "" }: { end: number; suffix?: string }) {
 }
 
 // ─── Bento card ──────────────────────────────────────────────────────────────
-function BentoCard({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  const { ref, inView } = useInView(0.1)
-  return (
-    <div
-      ref={ref}
-      className={`group relative rounded-2xl border border-black/[0.07] bg-white overflow-hidden transition-all duration-700 hover:border-black/[0.15] hover:bg-[#fafaf8] ${className}`}
-      style={{
-        opacity: inView ? 1 : 0,
-        transform: inView ? "translateY(0)" : "translateY(28px)",
-        transition: `opacity 0.7s ease ${delay}ms, transform 0.7s ease ${delay}ms, border-color 0.3s ease, background-color 0.3s ease`,
-      }}
-    >
-      {/* Hover glow spot */}
-      <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-        style={{ background: "radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0,0,0,0.03), transparent 60%)" }}
-      />
-      {children}
-    </div>
-  )
-}
-
 // ─── Pill tag ─────────────────────────────────────────────────────────────────
 function Tag({ children }: { children: React.ReactNode }) {
   return (
@@ -151,15 +130,15 @@ export default function AgenticPage() {
               transition: "opacity 1s cubic-bezier(0.16,1,0.3,1) 0ms, filter 1s cubic-bezier(0.16,1,0.3,1) 0ms, transform 1s cubic-bezier(0.16,1,0.3,1) 0ms",
             }}
           >
-            Turn knowledge into an AI assistant
+            Your knowledge. Answers that capture leads.
           </h1>
 
           {/* 3 metrics — staggered after title */}
           <div className="flex gap-8 sm:gap-12">
             {[
-              { value: "3x", label: "faster" },
+              { value: "RAG", label: "knowledge-based answers" },
               { value: "24/7 ", label: "assistance" },
-              { value: "Global", label: "deploy" },
+              { value: "Leads", label: "captured in chat" },
             ].map((stat, i) => (
               <div
                 key={i}
@@ -185,11 +164,11 @@ export default function AgenticPage() {
             <PixelIcon type="platform" size={40} />
             <div className="mt-4"><Tag>PLATFORM</Tag></div>
             <RevealText className="mt-0 text-4xl md:text-5xl lg:text-6xl font-light tracking-tight leading-[1.05] text-center text-[55px]">
-              {"You already has the answers. They're just scattered everywhere."}
+              {"You already have the answers. Help your visitors find them."}
             </RevealText>
           </div>
 
-          <div className="grid grid-cols-12 grid-rows-auto gap-3" onMouseMove={handleMouse}>
+          <BentoGrid className="grid grid-cols-12 grid-rows-auto gap-3">
             {/* Big left card — full width now that multi-agent is removed */}
             <BentoCard className="col-span-12 p-8 min-h-[200px] flex flex-col justify-between relative overflow-hidden" delay={0}>
               {/* Arc background image — always fills container, objects pushed to bottom third */}
@@ -219,9 +198,9 @@ export default function AgenticPage() {
                 <div className="w-10 h-10 rounded-xl border border-black/10 bg-white/60 flex items-center justify-center mb-6" style={{ backdropFilter: "blur(8px)" }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><path d="m4.93 4.93 2.12 2.12M16.95 16.95l2.12 2.12M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>
                 </div>
-                <h3 className="text-2xl font-light mb-3">LLM-Powered Search</h3>
+                <h3 className="text-2xl font-light mb-3">Answers grounded in your knowledge</h3>
                 <p className="text-sm text-black/45 leading-relaxed max-w-sm">
-                  Understand natural-language questions using semantic search and intelligent retrieval, embeddings for accurate answers.
+                  Aql retrieves relevant information from your business knowledge and uses it to answer customer questions in natural language.
                 </p>
               </div>
             </BentoCard>
@@ -231,26 +210,26 @@ export default function AgenticPage() {
               <div className="w-10 h-10 rounded-xl border border-black/10 flex items-center justify-center mb-5">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
               </div>
-              <h3 className="text-lg font-light mb-2">No vendor lock-in</h3>
-              <p className="text-sm text-black/45 leading-relaxed">Designed around portability and client ownership of their knowledge, your embeddings, vectors, and content remain yours.</p>
+              <h3 className="text-lg font-light mb-2">Customer questions, answered</h3>
+              <p className="text-sm text-black/45 leading-relaxed">Help visitors understand your products, services, and policies using the information you provide.</p>
             </BentoCard>
 
             <BentoCard className="col-span-12 md:col-span-4 p-8 min-h-[200px]" delay={160}>
               <div className="w-10 h-10 rounded-xl border border-black/10 flex items-center justify-center mb-5">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10h8M8 14h5"/></svg>
               </div>
-              <h3 className="text-lg font-light mb-2">Deploy Anywhere</h3>
-              <p className="text-sm text-black/45 leading-relaxed">Cloud, on-premise, your own infrastructure, or Neural Script hosting.</p>
+              <h3 className="text-lg font-light mb-2">Capture leads in conversation</h3>
+              <p className="text-sm text-black/45 leading-relaxed">Collect contact details from interested visitors so your team can follow up after the conversation.</p>
             </BentoCard>
 
             <BentoCard className="col-span-12 md:col-span-4 p-8 min-h-[200px]" delay={200}>
               <div className="w-10 h-10 rounded-xl border border-black/10 flex items-center justify-center mb-5">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               </div>
-              <h3 className="text-lg font-light mb-2">Multi-Tenant Architecture</h3>
-              <p className="text-sm text-black/45 leading-relaxed">Keep each organization's knowledge and access securely isolated. Embed Aql directly into your website with a lightweight integration</p>
+              <h3 className="text-lg font-light mb-2">Order handling — coming soon</h3>
+              <p className="text-sm text-black/45 leading-relaxed">Today, Aql answers questions and captures leads. Order handling is planned as a future capability.</p>
             </BentoCard>
-          </div>
+          </BentoGrid>
         </div>
       </section>
 
@@ -260,13 +239,13 @@ export default function AgenticPage() {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16">
             <div>
               <PixelIcon type="agents" size={40} />
-              <div className="mt-4"><Tag>USP</Tag></div>
+              <div className="mt-4"><Tag>FEATURES</Tag></div>
               <RevealText className="mt-5 text-4xl md:text-5xl font-light tracking-tight leading-[1.05]">
-                {"Plug-and-play knowledge\nready to use."}
+                {"Answer questions.\nStart customer relationships."}
               </RevealText>
             </div>
             <p className="text-sm text-black/45 leading-relaxed max-w-xs">
-              Start with a pre-built agent or compose your own from primitives. Every agent is versioned, testable, and observable.
+              Give visitors a useful first conversation: answers from your knowledge, with lead capture when they want to take the next step.
             </p>
           </div>
 
@@ -281,16 +260,16 @@ export default function AgenticPage() {
             <PixelIcon type="workflow" size={40} />
             <div className="mt-4"><Tag>WORKFLOW</Tag></div>
             <RevealText className="mt-5 text-4xl md:text-5xl font-light tracking-tight leading-[1.05]">
-              {"From idea to running agent\nin four steps."}
+              {"From business knowledge\nto helpful conversations."}
             </RevealText>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-3" onMouseMove={handleMouse}>
+          <BentoGrid className="grid grid-cols-1 md:grid-cols-4 gap-3">
             {[
-              { n: "01", title: "Define",  desc: "Describe in plain language. Set objectives, tools and boundaries.", delay: 0,   img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/define-5aafAmGBrxZpOqJ3XLHY3n3qzC2I5K.png" },
-              { n: "02", title: "Compose", desc: "Connect your sources and shape how your assistant responds.", delay: 80,  img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/compose-5RT5VR4f1Y3GoFmovqTKLTG4UXp3g2.png" },
-              { n: "03", title: "Test",   desc: "Your knowledge is transformed into searchable AI context.", delay: 140, img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/test-zm8guZwxJHtwWsJ7XO4B0CF7GzlNK8.png" },
-              { n: "04", title: "Deploy",  desc: "Use analytics and feedback to continuously improve agents. ", delay: 200, img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/deploy-an8fgHSLzniojkcmRyGGIFQUJF9T5J.png" },
+              { n: "01", title: "Define",  desc: "Choose the business information your assistant should use.", delay: 0,   img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/define-5aafAmGBrxZpOqJ3XLHY3n3qzC2I5K.png" },
+              { n: "02", title: "Compose", desc: "Add your knowledge so Aql can retrieve relevant information.", delay: 80,  img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/compose-5RT5VR4f1Y3GoFmovqTKLTG4UXp3g2.png" },
+              { n: "03", title: "Test",   desc: "Ask sample questions and review answers against your content.", delay: 140, img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/test-zm8guZwxJHtwWsJ7XO4B0CF7GzlNK8.png" },
+              { n: "04", title: "Deploy",  desc: "Put your assistant on your website to answer questions and capture leads.", delay: 200, img: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/deploy-an8fgHSLzniojkcmRyGGIFQUJF9T5J.png" },
             ].map((step) => (
               <BentoCard key={step.n} className="relative overflow-hidden flex flex-col min-h-[320px]" delay={step.delay}>
                 {/* Image at top — mask fades it out strongly before the bottom edge */}
@@ -316,7 +295,7 @@ export default function AgenticPage() {
                 </div>
               </BentoCard>
             ))}
-          </div>
+          </BentoGrid>
         </div>
       </section>
 
@@ -326,13 +305,13 @@ export default function AgenticPage() {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16">
             <div>
               <PixelIcon type="integrations" size={40} />
-              <div className="mt-4"><Tag>INTEGRATIONS</Tag></div>
+              <div className="mt-4"><Tag>USE CASES</Tag></div>
               <RevealText className="mt-5 text-4xl md:text-5xl font-light tracking-tight leading-[1.05]">
-                {"Connect any tool\nControl any system"}
+                {"Help visitors get answers.\nGive your team a next step."}
               </RevealText>
             </div>
             <p className="text-sm text-black/45 leading-relaxed max-w-xs">
-              Bring the information your business already relies on into one assistant your customers and team can use.
+              Help customers explore your business, understand your offering, and leave their details for a follow-up.
             </p>
           </div>
 
@@ -343,7 +322,7 @@ export default function AgenticPage() {
             <div className="relative w-full h-[280px] md:h-[480px] shrink-0">
               <img
                 src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Org%20Arc%20-%20Upscaled-Sk90jShfu7nltLnhoQbaMJC1YaQKuU.png"
-                alt="Agent orchestration architecture"
+                alt="Business knowledge and customer conversations"
                 className="absolute inset-0 w-full h-full object-cover object-center"
               />
             </div>
@@ -359,16 +338,9 @@ export default function AgenticPage() {
                 }}
               >
                 <Tag>Knowledge</Tag>
-                <h3 className="mt-3 text-lg font-light mb-2">Build custom tools</h3>
-                <p className="text-xs text-black/45 leading-relaxed mb-4">Connect your website, documents, FAQs, and internal sources in one place.</p>
-                <div className="bg-black/[0.05] rounded-lg border border-black/[0.07] p-3 font-mono text-[11px] text-black/50 leading-relaxed">
-                  <span className="text-black/25">// tool definition</span><span className="block" />
-                  <span className="text-blue-600/70">defineTool</span>{"({"}<span className="block" />
-                  {"  "}<span className="text-amber-700/70">name</span>: <span className="text-green-700/70">&apos;fetchPrice&apos;</span>,<span className="block" />
-                  {"  "}<span className="text-amber-700/70">run</span>: <span className="text-black/35">async (q) </span>={">"}<span className="block" />
-                  {"    "}<span className="text-blue-600/70">api</span>.get(q)<span className="block" />
-                  {"})"}
-                </div>
+                <h3 className="mt-3 text-lg font-light mb-2">Put your knowledge to work</h3>
+                <p className="text-xs text-black/45 leading-relaxed mb-4">Use your business content to answer questions about products, services, and policies.</p>
+                <div className="bg-black/[0.05] rounded-lg border border-black/[0.07] p-3 text-xs text-black/50 leading-relaxed">Visitor: What services do you offer?<br />Aql: Here’s an overview based on our business information.</div>
               </div>
 
               <div
@@ -381,9 +353,9 @@ export default function AgenticPage() {
               >
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-2 h-2 rounded-full bg-emerald-500/80 animate-pulse" />
-                  <span className="text-xs text-black/40 tracking-widest">LIVE ANSWERS</span>
+                  <span className="text-xs text-black/40 tracking-widest">LEAD CAPTURE</span>
                 </div>
-                <p className="text-sm text-black/45">Full REST + WebSocket API. Stream agent outputs directly into your product.</p>
+                <p className="text-sm text-black/45">Turn an interested visitor into a lead by collecting their contact details in the conversation.</p>
               </div>
             </div>
           </div>
@@ -395,9 +367,9 @@ export default function AgenticPage() {
         <div className="max-w-6xl mx-auto">
           <div className="mb-16">
             <PixelIcon type="platform" size={40} />
-<div className="mt-4"><Tag>SECURITY</Tag></div>
+<div className="mt-4"><Tag>HOW ANSWERS WORK</Tag></div>
   <RevealText className="mt-5 text-4xl md:text-5xl font-light tracking-tight leading-[1.05]">
-  {"Enterprise-grade from day one."}
+  {"Your knowledge behind every conversation."}
   </RevealText>
           </div>
 
@@ -406,14 +378,14 @@ export default function AgenticPage() {
             {/* Left side — descriptions */}
             <div className="space-y-6">
 <p className="text-sm text-black/45 leading-relaxed" style={{ marginBottom: "38px" }}>
-  Every Aql workspace is fully isolated — from vectors to logs. We never mix tenant data, never train on your content, and never lock you in. Your embeddings, documents, and analytics remain your property, always.
+  Aql uses retrieval-augmented generation (RAG). When a visitor asks a question, it retrieves relevant passages from the knowledge you provide and uses that context to generate a response. Review your content and test common questions to help your assistant give useful answers.
   </p>
 
               <div className="space-y-4">
                 {[
-                  { label: "JWT‑bound access", desc: "Independently audited security controls" },
-                  { label: "Tenant‑level isolation", desc: "Separate vector collections, object storage, and cache" },
-                  { label: "Full data portability", desc: "Export embeddings, documents, and logs anytime. Zero lock‑in." },
+                  { label: "Retrieve relevant knowledge", desc: "Find content related to the visitor’s question." },
+                  { label: "Generate a contextual answer", desc: "Use retrieved information as context for the response." },
+                  { label: "Capture interest", desc: "Collect contact details so your team can continue the conversation." },
                 ].map((item) => (
                   <div key={item.label} className="flex gap-4">
                     <div className="w-1 bg-black/10 rounded-full shrink-0" />
@@ -427,7 +399,7 @@ export default function AgenticPage() {
 
               {/* Compliance badges — vertical stack */}
               <div className="pt-4 flex flex-col gap-[11px]">
-                {["SOC 2", "GDPR", "HIPAA Ready"].map((badge) => (
+                {["Knowledge retrieval", "AI answers", "Lead capture"].map((badge) => (
                   <div key={badge} className="flex items-center gap-2 text-xs text-black/25">
                     <span className="w-1 h-1 rounded-full bg-black/25" />
                     {badge}
@@ -438,7 +410,7 @@ export default function AgenticPage() {
 
             {/* Right side — live audit log visualization */}
             <BentoCard className="p-6 lg:row-span-1" delay={0}>
-              <div className="text-xs text-black/30 tracking-widest uppercase mb-4">LIVE ACTIVITY</div>
+              <div className="text-xs text-black/30 tracking-widest uppercase mb-4">ILLUSTRATIVE RAG FLOW</div>
               <div className="space-y-2">
                 {[
                   { time: "12:34:21", action: "document_processed", status: "success" },
@@ -479,7 +451,7 @@ export default function AgenticPage() {
         <div className="flex border-b border-black/[0.06]" style={{ animation: "marqueeLeft 28s linear infinite" }}>
           {[...Array(3)].map((_, rep) => (
             <div key={rep} className="flex shrink-0">
-              {["Web Research", "Code Generation", "Email Drafting", "Data Analysis", "PR Reviews", "Scheduling", "SQL Queries", "API Calls", "File Processing", "Monitoring"].map((cap) => (
+              {["Customer Questions", "Business Knowledge", "Lead Capture", "Product Information", "Service Details", "FAQs"].map((cap) => (
                 <div key={cap} className="flex items-center gap-6 px-10 py-5 border-r border-black/[0.06] shrink-0">
                   <span className="w-1.5 h-1.5 rounded-full bg-black/20 shrink-0" />
                   <span className="text-sm text-black/45 whitespace-nowrap tracking-wide">{cap}</span>
@@ -491,7 +463,7 @@ export default function AgenticPage() {
         <div className="flex" style={{ animation: "marqueeRight 22s linear infinite" }}>
           {[...Array(3)].map((_, rep) => (
             <div key={rep} className="flex shrink-0">
-              {["Report Writing", "Slack Summaries", "Lead Scoring", "Image Tagging", "Test Running", "Deployment", "Log Parsing", "Invoice Processing", "Meeting Notes", "Sentiment Analysis"].map((cap) => (
+              {["Knowledge Retrieval", "AI Answers", "Contact Details", "Customer Interest", "Follow-up Opportunities", "Website Assistance"].map((cap) => (
                 <div key={cap} className="flex items-center gap-6 px-10 py-5 border-r border-black/[0.06] shrink-0">
                   <span className="w-1.5 h-1.5 rounded-full bg-black/12 shrink-0" />
                   <span className="text-sm text-black/30 whitespace-nowrap tracking-wide">{cap}</span>
@@ -508,16 +480,16 @@ export default function AgenticPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             <div>
               <PixelIcon type="agents" size={40} />
-              <div className="mt-4"><Tag>LIVE RIGHT NOW</Tag></div>
+              <div className="mt-4"><Tag>CONVERSATION PREVIEW</Tag></div>
               <RevealText className="mt-5 text-4xl md:text-5xl lg:text-6xl font-light tracking-tight leading-[1.05]">
-                {"24/7 Your assistant,\nalways on."}
+                {"Be there when\ncustomers have questions."}
               </RevealText>
               <p className="mt-6 text-base text-black/40 leading-relaxed max-w-sm">
-                Train it on your website. Deploy it in minutes. AI Agent answers questions, recommends products, and closes sales 24/7,  reduces support workload by up to 70%.
+                Answer common questions from your business knowledge and capture contact details from interested visitors. Your team can follow up with the context they need. Order handling is coming soon.
               </p>
               <div className="mt-10 flex items-end gap-2">
-                <LiveAgentCounter />
-                <span className="text-black/30 text-sm mb-1 tracking-wide">agents ready globally</span>
+                <span className="text-5xl font-light">24/7</span>
+                <span className="text-black/30 text-sm mb-1 tracking-wide">answers and lead capture</span>
               </div>
             </div>
             <div className="relative">
@@ -532,35 +504,35 @@ export default function AgenticPage() {
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16 flex flex-col items-center">
             <PixelIcon type="pricing" size={40} />
-            <div className="mt-4"><Tag>PRICING</Tag></div>
+            <div className="mt-4"><Tag>LET’S TALK</Tag></div>
             <RevealText className="mt-5 text-4xl md:text-5xl font-light tracking-tight leading-[1.05]">
-              {"Simple pricing that grows with you."}
+              {"Let’s find the right fit for your business."}
             </RevealText>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3" onMouseMove={handleMouse}>
+          <BentoGrid className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {[
               {
-                name: "Sandbox",
-                price: "Free",
-                sub: "Start experimenting",
-                features: ["1 agents", "1,000 tasks/mo", "Community support", "Basic traces"],
+                name: "Knowledge assistant",
+                price: "Let’s talk",
+                sub: "Help visitors find answers",
+                features: ["Business knowledge", "RAG-based answers", "Customer questions"],
                 delay: 0,
               },
               {
-                name: "Builder",
-                price: "$4",
-                period: "/mo",
-                sub: "For teams shipping fast",
-                features: ["5 agents", "100K tasks/mo", "Priority support", "Full traces + replay", "Custom tools", "REST API"],
+                name: "Answers + leads",
+                price: "Let’s talk",
+                period: "",
+                sub: "Turn interest into a conversation",
+                features: ["Knowledge-based answers", "Lead capture", "Contact details for follow-up"],
                 highlight: true,
                 delay: 80,
               },
               {
-                name: "Enterprise",
-                price: "Custom",
-                sub: "For orgs at scale",
-                features: ["Unlimited agents", "Unlimited tasks", "Dedicated infra", "SOC 2 / HIPAA", "SLA guarantees", "Custom contracts"],
+                name: "What’s next",
+                price: "Coming soon",
+                sub: "More ways to help customers",
+                features: ["Order handling is planned", "Future capabilities in development", "Not available in the current version"],
                 delay: 140,
               },
             ].map((plan) => (
@@ -590,11 +562,11 @@ export default function AgenticPage() {
                     ? "bg-[#111] text-white hover:bg-[#333]"
                     : "border border-black/10 text-black/60 hover:border-black/25 hover:text-black hover:bg-black/[0.04]"
                 }`}>
-                  {plan.name === "Enterprise" ? "CONTACT SALES" : "GET STARTED"}
+                  {plan.name === "What’s next" ? "FOLLOW UPDATES" : "DISCUSS YOUR NEEDS"}
                 </button>
               </BentoCard>
             ))}
-          </div>
+          </BentoGrid>
         </div>
       </section>
 
@@ -630,7 +602,7 @@ export default function AgenticPage() {
             Make every answer<span className="block" />feel like your best one.
           </h2>
           <p className="text-sm text-black/45 leading-relaxed mb-10">
-            Give customers and teammates the answers they need, whenever they need them.
+            Answer your visitors’ questions and capture their interest with an assistant built around your business knowledge.
           </p>
           {!submitted ? (
             <form
@@ -668,7 +640,7 @@ export default function AgenticPage() {
           <div className="flex flex-col gap-2 max-w-xs">
 <span className="font-pixel text-xs tracking-[0.25em] text-black/50" style={{ fontSize: "14px", color: "rgba(0, 0, 0, 0.55)" }}>Aql</span>
           <span className="text-xs text-black/35" style={{ color: "rgba(0, 0, 0, 0.43)" }}>A Neural Script product</span>
-          <p className="text-xs text-black/35 leading-relaxed">Engage with live chat, sell with ease. Streamline your communication by handling all customer messages in the live chat app.</p>
+          <p className="text-xs text-black/35 leading-relaxed">AI answers from your business knowledge, with lead capture built into the conversation. Aql helps visitors find answers and gives your team someone to follow up with.</p>
           </div>
 
           {/* Footer navigation */}
@@ -677,9 +649,9 @@ export default function AgenticPage() {
               <span className="text-[10px] text-black/25 tracking-widest uppercase">Platform</span>
               {[
                 { label: "Features", href: "#agents" },
-                { label: "Use Cases", href: "#workflow" },
-                { label: "How It Works", href: "#integrations" },
-                { label: "Pricing", href: "#pricing" },
+                { label: "Use Cases", href: "#integrations" },
+                { label: "How It Works", href: "#workflow" },
+                { label: "Get in Touch", href: "#pricing" },
               ].map(l => (
                 <a key={l.label} href={l.href} className="text-xs text-black/35 hover:text-black/70 transition-colors tracking-widest">{l.label}</a>
               ))}
